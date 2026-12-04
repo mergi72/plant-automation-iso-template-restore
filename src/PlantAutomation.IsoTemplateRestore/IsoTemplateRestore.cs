@@ -251,9 +251,9 @@ public sealed class IsoTemplateRestore : IExtensionApplication
             foreach (ObjectId attributeId in attributeCollection)
             {
                 if (attributeId.IsErased || transaction.GetObject(attributeId, OpenMode.ForRead, false) is not AttributeReference attribute) continue;
-                var source = matching?.Attributes?.FirstOrDefault(a => string.Equals(a.Tag, attribute.Tag, StringComparison.OrdinalIgnoreCase))?.Source;
-                attributes.Add(new AttributeSpec(attribute.Tag, attribute.TextString, source,
-                    ReadFieldCode(transaction, attribute)));
+                var prior = matching?.Attributes?.FirstOrDefault(a => string.Equals(a.Tag, attribute.Tag, StringComparison.OrdinalIgnoreCase));
+                attributes.Add(new AttributeSpec(attribute.Tag, attribute.TextString, prior?.Source,
+                    ReadFieldCode(transaction, attribute), prior?.ReplaceField));
             }
             if (attributes.Count == 0 && matching?.Attributes is { Count: > 0 }) attributes.AddRange(matching.Attributes);
             actual.Add(new BlockSpec(definition.Name, reference.Position, reference.Rotation, attributes));

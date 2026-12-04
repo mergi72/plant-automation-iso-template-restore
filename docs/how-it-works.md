@@ -25,6 +25,14 @@ Each save of `Iso.dwt` replaces the `PA_ISO_CUSTOM_GRAPHICS` definition with the
 
 XML records only snapshot metadata, for example `<CustomGraphics name="PA_ISO_CUSTOM_GRAPHICS" entityCount="147" />`. Ordinary synchronization of customer blocks preserves this entry. `P3DAUTOISOBLOCKSTATUS` reports the XML count and the actual count in the `Iso.dwt` definition to help detect a mismatch.
 
+BlockFill's `source` and `replaceField` settings are retained in
+`AttributeBindings` when a template rebuild temporarily leaves out a block
+or attribute. The saved template still controls which blocks exist, where
+they are placed, and what text or fields they carry. When the block and tag
+return, synchronization restores their BlockFill settings from the retained
+mapping. To remove an existing binding deliberately, remove it from both the
+block attribute and the matching entry in `AttributeBindings`.
+
 During restore, lines, polylines, circles, arcs, and text are compared using geometry and basic properties. Identical bounding extents alone are insufficient to match different polylines. Matching entities are counted individually so two exact overlapping copies can remain two copies. For other entity types or unreadable properties, the add-in restores the entity conservatively; this can produce a duplicate, but avoids omitting a missing entity.
 
 This workflow assumes template edits are made in Plant 3D. The add-in does not observe changes to `Iso.dwt` made outside Plant. In the completed tests, the XML entity count matched the saved definition. Plant erased all customer graphics and the add-in restored all of them; partial retention during reconstruction was not observed in those runs.
